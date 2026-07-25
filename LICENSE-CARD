@@ -1,0 +1,29 @@
+THE CARD — Creative Commons Attribution 4.0 International (CC BY 4.0)
+=====================================================================
+
+Covers the card and every rendering of it:
+
+    epops-failure-modes-card.html
+    EpOps-Failure-Modes_How-Knowledge-Systems-Rot_SalixAustral.pdf
+    EpOps-Failure-Modes_How-Knowledge-Systems-Rot_SalixAustral.png
+    EpOps-Failure-Modes_How-Knowledge-Systems-Rot_SalixAustral@3x.png
+
+Does not cover the build/QA scripts (build_card.py, check_card.py) —
+those are Apache-2.0, see LICENSE.
+
+© 2026 Valentin Kotov. Salix Austral publishes the card; it is not the
+copyright holder and not the licensor.
+
+Licensed under CC BY 4.0:
+
+    Deed:       https://creativecommons.org/licenses/by/4.0/
+    Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Share and adapt freely, commercial use included — with credit, a licence
+link, and a note if you changed anything. Attribution line:
+
+    "How Knowledge Systems Rot — Eight failure modes of AI-augmented
+    knowledge work" © Valentin Kotov, CC BY 4.0. Published by Salix Austral.
+
+For unchanged redistribution, the licence line printed on the card is
+sufficient attribution.

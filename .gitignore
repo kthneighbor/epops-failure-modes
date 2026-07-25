@@ -1,0 +1,12 @@
+# build scratch (the release build writes to the repo root)
+dist/
+
+# python
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# local tooling config (can contain machine-specific paths)
+.claude/

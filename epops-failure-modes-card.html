@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EpOps Failure Modes · The Field Ledger</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --charcoal:#2C2C2A; --evergreen:#174033; --cream:#F5F1E8; --soft:#F8F6F1;
+  --muted:#888780; --body:#5F5E5A; --divider:#C5C0B0;
+  --serif:'Source Serif 4', Georgia, serif;
+  --sans:'Inter', -apple-system, 'Segoe UI', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#DDD9CE}
+body{display:grid;place-items:center;min-height:100vh;padding:24px}
+.page{
+  width:1123px;height:794px;background:var(--soft);color:var(--charcoal);
+  position:relative;overflow:hidden;display:flex;
+  box-shadow:0 2px 24px rgba(44,44,42,.18);
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+  body{padding:0;background:var(--soft)}
+  .page{box-shadow:none;width:297mm;height:210mm}
+}
+a{color:inherit;text-decoration:none}
+
+/* ── left rail ── */
+.rail{
+  width:318px;flex:0 0 318px;height:100%;
+  padding:46px 42px 46px 50px;
+  border-right:1px solid var(--divider);
+  display:flex;flex-direction:column;
+}
+.kicker{font:600 9.5px/1 var(--sans);letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+h1{font:600 35px/1.08 var(--serif);letter-spacing:-.01em;margin-bottom:6px}
+.sub{font:italic 400 14px/1.35 var(--serif);color:var(--evergreen);margin-bottom:14px}
+.thesis{font:400 11.5px/1.5 var(--sans);color:var(--body);padding-top:12px;border-top:1px solid var(--divider)}
+.thesis strong{font-weight:600;color:var(--charcoal)}
+.rail .spacer{flex:1}
+.callout{
+  margin-top:10px;padding:8px 0 0;border-top:1px solid var(--divider);
+}
+.callout .ct{
+  font:600 8.5px/1 var(--sans);letter-spacing:.19em;color:var(--evergreen);
+  text-transform:uppercase;margin-bottom:6px;
+}
+.callout p{font:400 10px/1.45 var(--sans);color:var(--body)}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.brand svg{width:32px;height:42px;display:block;color:var(--charcoal)}
+.brand .wm{font:400 16px/1.15 var(--serif);color:var(--charcoal)}
+.brand .tag{font:400 7.5px/1 var(--sans);letter-spacing:.22em;color:var(--muted);margin-top:3px}
+.promise{font:italic 400 11.5px/1.45 var(--serif);color:var(--evergreen);margin-bottom:7px}
+.links{font:500 9.5px/1.7 var(--sans);color:var(--body)}
+.links span{color:var(--divider);padding:0 5px}
+.source{font:400 8.5px/1.5 var(--sans);color:var(--muted);margin-top:6px}
+.source i{font-family:var(--serif)}
+.meta{
+  margin-top:7px;padding-top:7px;border-top:1px solid var(--divider);
+  font:400 8px/1.5 var(--sans);color:var(--muted);
+}
+.meta .v{font-weight:600;letter-spacing:.06em}
+
+/* ── stage-grouped ledger ── */
+.ledger{
+  flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  padding:46px 48px 30px 32px;column-gap:32px;row-gap:5px;
+}
+.group{display:flex;flex-direction:column}
+.ghead{margin-bottom:2px}
+.ghead .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ghead .stage{font:600 11px/1 var(--sans);letter-spacing:.2em;color:var(--evergreen);text-transform:uppercase}
+.ghead .what{font:400 9.5px/1 var(--sans);color:var(--muted)}
+.seg{height:2px;position:relative;margin-bottom:4px}
+.g1 .seg{background:var(--evergreen)}
+.g2 .seg{background-image:linear-gradient(90deg,var(--evergreen) 0 9px,transparent 9px 15px);background-size:15px 2px;background-repeat:repeat-x}
+.g3 .seg{background-image:linear-gradient(90deg,var(--evergreen) 0 5px,transparent 5px 15px);background-size:15px 2px;background-repeat:repeat-x}
+.g4 .seg{background-image:linear-gradient(90deg,var(--evergreen) 0 2.5px,transparent 2.5px 16px);background-size:16px 2px;background-repeat:repeat-x}
+.g4 .seg::after{
+  content:"";position:absolute;right:-1px;top:-4px;
+  border-left:8px solid var(--evergreen);border-top:5px solid transparent;border-bottom:5px solid transparent;
+}
+.entry{
+  border-top:1px solid var(--divider);
+  padding:8px 0 5px 44px;position:relative;flex:1;
+}
+.entry .no{
+  position:absolute;left:0;top:3px;
+  font:600 29px/1 var(--serif);color:var(--evergreen);
+}
+.entry .glyph{position:absolute;right:2px;top:6px;width:33px;height:40px;color:var(--evergreen)}
+.entry h2{font:600 15.5px/1.22 var(--serif);margin-bottom:5px;padding-right:40px}
+.entry p{font:400 11.5px/1.44 var(--sans);color:var(--body);margin-bottom:5px;padding-right:40px}
+.cm{font:400 11px/1.46 var(--sans);color:var(--evergreen)}
+.cm b{
+  font:600 8px/1 var(--sans);letter-spacing:.18em;color:var(--muted);
+  text-transform:uppercase;margin-right:7px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="rail">
+    <div class="kicker">EpOps · Reference Card</div>
+    <h1>How Knowledge Systems&nbsp;Rot</h1>
+    <div class="sub">Eight failure modes of AI-augmented knowledge&nbsp;work</div>
+    <p class="thesis"><strong>The problem isn't that AI makes mistakes.</strong>
+    It's that knowledge systems rot — structurally, predictably. Each mode attacks a stage
+    of the pipeline that turns sources into judgment; unchecked, they compound into
+    <em>epistemic collapse</em> — the inference-time sibling of model collapse.</p>
+
+    <div class="callout">
+      <div class="ct">What counts as independent</div>
+      <p>Models sharing lineage, context, or session replicate — they don't corroborate.
+      The more your agents agree, the more confident you feel and the less you should be.
+      Independence takes a different lineage, a fresh context, an adversarial brief.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="brand">
+      <svg viewBox="36 14 34 60" aria-hidden="true">
+        <path d="M 56,22 Q 54,28 50,32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 0,0 Q 7,18 0,36 Q -7,18 0,0 Z" transform="translate(50,32) rotate(-5)" fill="currentColor"/>
+      </svg>
+      <div>
+        <div class="wm">Salix Austral</div>
+        <div class="tag">INDEPENDENT INTELLIGENCE</div>
+      </div>
+    </div>
+    <p class="promise">We tell you how much we know,<br>not just what we think.</p>
+    <div class="links">
+      <a href="https://salixaustral.com">salixaustral.com</a><br>
+      <a href="https://epistemicengineering.substack.com">epistemicengineering.substack.com</a>
+    </div>
+    <div class="source">Expands the taxonomy introduced in
+      <a href="https://epistemicengineering.substack.com/p/we-have-devops-dataops-mlops-we-need"><i>We Have DevOps, DataOps, MLOps. We&nbsp;Need&nbsp;EpOps.</i></a>
+      An open catalog, not a closed list.</div>
+    <div class="meta"><span class="v">v1.2 · July 2026</span> · © Valentin Kotov · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — share, translate, adapt — with credit.</div>
+  </aside>
+
+  <main class="ledger">
+
+    <section class="group g1">
+      <div class="ghead"><div class="row"><span class="stage">Sources</span><span class="what">what enters</span></div><div class="seg"></div></div>
+      <div class="entry"><div class="no">1</div>
+        <svg class="glyph" viewBox="0 0 60 60"><path d="M 0,0 Q 4.5,12 0,24 Q -4.5,12 0,0 Z" transform="translate(15,18)" fill="currentColor"/><path d="M 0,0 Q 4.5,12 0,24 Q -4.5,12 0,0 Z" transform="translate(30,18)" fill="currentColor"/><path d="M 0,0 Q 4.5,12 0,24 Q -4.5,12 0,0 Z" transform="translate(45,18)" fill="currentColor"/></svg>
+        <h2>Epistemic monoculture</h2>
+        <p>Models sharing training data and blind spots replicate each other's errors. Their agreement is replication, not corroboration.</p>
+        <div class="cm"><b>Counter</b>Council pattern — diverse lineages, fresh context, other languages. Prize human–AI disagreement over AI–AI agreement.</div>
+      </div>
+      <div class="entry"><div class="no">2</div>
+        <svg class="glyph" viewBox="0 0 60 60"><defs><clipPath id="th"><rect x="0" y="0" width="60" height="29"/></clipPath></defs><path d="M 0,0 Q 6,15 0,30 Q -6,15 0,0 Z" transform="translate(30,14)" fill="currentColor" opacity=".28"/><path d="M 0,0 Q 6,15 0,30 Q -6,15 0,0 Z" transform="translate(30,14)" fill="currentColor" clip-path="url(#th)"/></svg>
+        <h2>Temporal decay</h2>
+        <p>Evidence ages and the world moves on. Not error, not negligence — inherent. The failure is not tracking it.</p>
+        <div class="cm"><b>Counter</b>Stability class, evidence dates, “valid through” on conclusions. Let confidence decay on a half-life.</div>
+      </div>
+    </section>
+
+    <section class="group g2">
+      <div class="ghead"><div class="row"><span class="stage">Transformation</span><span class="what">what gets rewritten</span></div><div class="seg"></div></div>
+      <div class="entry"><div class="no">3</div>
+        <svg class="glyph" viewBox="0 0 60 60"><path d="M 0,0 Q 5,13 0,26 Q -5,13 0,0 Z" transform="translate(14,17)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M 26,29 h 9 m 0,0 l -3.4,-3 m 3.4,3 l -3.4,3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M 0,0 Q 5,13 0,26 Q -5,13 0,0 Z" transform="translate(46,17)" fill="currentColor"/></svg>
+        <h2>Confidence laundering</h2>
+        <p>A guess crosses a boundary — summary, hand-off, paste — and arrives a fact. The laundered claim looks exactly like a verified one.</p>
+        <div class="cm"><b>Counter</b>Epistemic-status metadata; confidence ceilings on ungated output; recorded review before a claim becomes a premise.</div>
+      </div>
+      <div class="entry"><div class="no">4</div>
+        <svg class="glyph" viewBox="0 0 60 60"><path d="M 0,0 Q 6,15 0,30 Q -6,15 0,0 Z" transform="translate(30,14)" fill="currentColor"/><g fill="var(--soft)"><circle cx="36" cy="22" r="4.6"/><circle cx="24.5" cy="33" r="3.8"/><circle cx="33" cy="41" r="3.2"/></g></svg>
+        <h2>Degradation through transformation</h2>
+        <p>Regeneration, summary, cross-agent hand-off, context compaction — each loses a little. Qualifications flatten into confident vagueness.</p>
+        <div class="cm"><b>Counter</b>Anti-regeneration rule: surgical edits only. Planning gates — show the plan, authorize, then execute.</div>
+      </div>
+    </section>
+
+    <section class="group g3">
+      <div class="ghead"><div class="row"><span class="stage">Accumulation</span><span class="what">what persists</span></div><div class="seg"></div></div>
+      <div class="entry"><div class="no">5</div>
+        <svg class="glyph" viewBox="0 0 60 60"><path d="M 38,6 Q 36,12 32,16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M 0,0 Q 6,14 0,28 Q -6,14 0,0 Z" transform="translate(28,26) rotate(-8)" fill="currentColor"/></svg>
+        <h2>Provenance collapse</h2>
+        <p>The loss of <em>why</em> something is believed — what evidence, whose assessment, when. Without it, a belief can no longer be updated.</p>
+        <div class="cm"><b>Counter</b>Source, date, assessor and quality flag ride with the claim — through every transformation.</div>
+      </div>
+      <div class="entry"><div class="no">6</div>
+        <svg class="glyph" viewBox="0 0 60 60"><path d="M 0,0 Q 4.5,12 0,24 Q -4.5,12 0,0 Z" transform="translate(14,18)" fill="currentColor"/><path d="M 0,0 Q 4.5,12 0,24 Q -4.5,12 0,0 Z" transform="translate(29,19) rotate(13)" fill="currentColor" opacity=".82"/><path d="M 0,0 Q 4.5,12 0,24 Q -4.5,12 0,0 Z" transform="translate(44,22) rotate(27)" fill="currentColor" opacity=".62"/></svg>
+        <h2>Compounding drift</h2>
+        <p>A small error becomes a premise; the premise becomes load-bearing. Everything above it looks coherent — relative to a contaminated foundation.</p>
+        <div class="cm"><b>Counter</b>Dependency tracking; cascade review when a premise falls; circuit-breakers on long chains. Weak premises cap strong conclusions.</div>
+      </div>
+    </section>
+
+    <section class="group g4">
+      <div class="ghead"><div class="row"><span class="stage">Judgment</span><span class="what">what you decide on</span></div><div class="seg"></div></div>
+      <div class="entry"><div class="no">7</div>
+        <svg class="glyph" viewBox="0 0 60 60"><path d="M 0,0 Q 6,15 0,30 Q -6,15 0,0 Z" transform="translate(30,15)" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M 30,8 v -4"/><path d="M 41,13 l 3,-3"/><path d="M 19,13 l -3,-3"/><path d="M 45,26 h 4"/><path d="M 11,26 h 4"/></g></svg>
+        <h2>Confidence theater</h2>
+        <p>“85% confident” — derived from nothing. Worse than no confidence tracking at all: the organisation now believes the problem is solved.</p>
+        <div class="cm"><b>Counter</b>Confidence calculated, not vibed — a formula fixed in advance, anchored to source authority, tested against outcomes.</div>
+      </div>
+      <div class="entry"><div class="no">8</div>
+        <svg class="glyph" viewBox="0 0 60 60"><path d="M 16,10 Q 30,12 36,24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M 0,0 Q 5.5,13 0,26 Q -5.5,13 0,0 Z" transform="translate(37,25) rotate(148)" fill="currentColor"/></svg>
+        <h2>Epistemic learned helplessness</h2>
+        <p>Habitual acceptance atrophies the muscle of skepticism. Not a policy failure but a skill loss. The review gate becomes a rubber stamp.</p>
+        <div class="cm"><b>Counter</b>Rotate reviewers. Salt AI output with planted errors and see if they're caught. Measure issues found, not reviews done.</div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+</body>
+</html>
